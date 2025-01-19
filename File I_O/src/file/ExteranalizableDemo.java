@@ -1,0 +1,46 @@
+package file;
+import java.io.*;
+public class ExteranalizableDemo implements Externalizable {
+
+	String s;
+	int i;
+	int j;
+	
+    public ExteranalizableDemo() {
+	
+    	System.out.println("public no-args Constructor");
+    }
+    
+    public ExteranalizableDemo(String s,int i,int j) {
+    	this.s=s;
+    	this.i=i;
+    	this.j=j;
+    }
+    
+    public void writeExternal(ObjectOutput out)throws IOException {
+    	out.writeObject(s);
+		out.writeInt(i);
+    }
+    
+    public void readExternal(ObjectInput in) throws ClassNotFoundException, IOException {
+    	s=(String)in.readObject();
+    	i=in.readInt();
+    }
+    
+	public static void main(String[] args)throws ClassNotFoundException, IOException {
+	
+		ExteranalizableDemo t1=new ExteranalizableDemo("durga",10,20);
+		
+		FileOutputStream fos=new FileOutputStream("abc.ser");
+		
+		ObjectOutputStream oos=new ObjectOutputStream(fos);
+		
+		oos.writeObject(t1);
+		
+		FileInputStream fis=new FileInputStream("abc.ser");
+		ObjectInputStream ois=new ObjectInputStream(fis);
+		ExteranalizableDemo t2=(ExteranalizableDemo)ois.readObject();
+		
+		System.out.println(t2.s+"...."+t2.i+"...."+t2.j);
+	}
+}
